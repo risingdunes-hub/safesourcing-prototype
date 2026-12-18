@@ -76,6 +76,8 @@
   }
   function startPhotos() {
     if (photoTimer || photos.length < 2) return;
+    // Narrow layouts hide the photographs; do not download or rotate them there.
+    if (getComputedStyle(photos[0].parentNode).display === 'none') return;
     loadPhoto(photos[1]);
     photoTimer = setInterval(nextPhoto, cfg.HERO_HOLD_MS + 1000);
   }
@@ -94,6 +96,7 @@
 
   function onResize() {
     placeCallouts();
+    if (playing && visible) startPhotos();
     if (wave) { wave.resize(); if (!playing || !visible) wave.draw(fixedT !== null ? fixedT : clock); }
   }
   window.addEventListener('resize', onResize);

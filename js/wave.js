@@ -108,7 +108,7 @@
     '    float trough = exp(-pow(x/0.30,2.)) * (0.35 + 0.65*near);',
     '    c = mix(c, green, clamp(trough*0.9, 0., 1.));',
     '    float valley = sstep(0.07,0.20,z-pathZ(x)) * sstep(-0.52,-0.30,x) * (1.-sstep(0.50,0.95,x));',
-    '    float edge = sstep(0.34,0.47,d.x) * (1.-sstep(1.22,1.30,x)) * (1.-0.94*valley) * (1.-sstep(0.80,1.0,z)*(1.-sstep(0.2,0.7,x)));',
+    '    float edge = sstep(0.15,0.36,d.x) * (1.-sstep(1.22,1.30,x)) * (1.-0.94*valley) * (1.-sstep(0.80,1.0,z)*(1.-sstep(0.2,0.7,x)));',
     '    if (kind < 0.5) {',             // mesh point
     '      size = 0.0010 + 0.0080*near;',
     '      col = vec4(c, (0.34 + 0.50*near + 0.22*lift) * edge);',
