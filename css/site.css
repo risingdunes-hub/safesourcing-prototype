@@ -336,7 +336,8 @@ body.show-notes [data-note]::after { content: "Pending: " attr(data-note); displ
   .hero h1 { font-size: clamp(1.75rem, 8cqw, 2.125rem); }
   .hero-lede { font-size: clamp(1rem, 4.4cqw, 1.125rem); }
   /* Secondary figures sit in a row above the wave; only the low bid stays on it. */
-  .hero-facts { display: flex; flex-wrap: wrap; gap: 4px 22px; padding: 18px var(--gutter) 0; color: var(--sky); font-size: 1rem; }
+  /* Quiet, small and right-aligned so the low bid stays the focus. */
+  .hero-facts { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; padding: 14px var(--gutter) 0; color: rgba(148,218,255,0.72); font-size: 0.875rem; text-align: right; }
   .callout-prior .callout-text, .callout-field .callout-text, .callout-prior::before, .callout-field::before { display: none; }
   .hero-art { aspect-ratio: 4 / 3.7; }
   .callout-prior .callout-dot, .callout-field .callout-dot { display: none; }
