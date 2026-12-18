@@ -93,8 +93,8 @@ body.show-notes [data-note]::after { content: "Pending: " attr(data-note); displ
 .callout-text { position: absolute; left: var(--lx); bottom: var(--ly); text-shadow: 0 0 3px var(--deep), 0 0 9px var(--deep), 0 0 16px var(--deep); color: #C9ECFF; font-size: clamp(1.125rem, 1.38cqw, 1.5rem); font-weight: 500; line-height: 1.2; padding-left: 0.5em; }
 /* A soft dark plate behind each label keeps it clear of the wave. */
 .callout-text { isolation: isolate; }
-.callout-text::after { content: ""; position: absolute; z-index: -1; inset: -0.9em -1.6em; background: radial-gradient(ellipse closest-side, rgba(0,20,22,0.96) 0%, rgba(0,20,22,0.9) 58%, rgba(0,20,22,0) 100%); pointer-events: none; }
-.callout-low .callout-text::after { inset: -1.3em -2.4em; }
+.callout-text::after { content: ""; position: absolute; z-index: -1; inset: -0.35em -0.7em; background: rgba(0,20,22,0.9); border-radius: 0.6em; filter: blur(12px); pointer-events: none; }
+.callout-low .callout-text::after { inset: -0.5em -1em; filter: blur(16px); }
 .callout::before { content: ""; position: absolute; left: 0; bottom: 0; width: var(--lx); height: var(--ly); background: linear-gradient(to top left, transparent calc(50% - 1px), currentColor calc(50% - 1px), currentColor calc(50% + 1px), transparent calc(50% + 1px)); color: var(--sky); opacity: 0.9; }
 .callout-text::before { content: ""; position: absolute; left: 0; bottom: -3px; width: 0.4em; border-bottom: 1.6px solid var(--sky); opacity: 0.8; }
 .callout-prior { --x: 50.74%; --y: 39.74%; --lx: 3.2cqw; --ly: 5.6cqw; }
@@ -105,7 +105,7 @@ body.show-notes [data-note]::after { content: "Pending: " attr(data-note); displ
 .callout-low .callout-text::before { display: none; }
 .callout-low strong { display: block; font-size: clamp(2rem, 3.1cqw, 3.5rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; }
 .callout-sub { display: block; font-size: clamp(1.125rem, 1.38cqw, 1.5rem); font-weight: 500; color: var(--green); margin-top: 4px; }
-.hero-caption { position: absolute; left: 50%; bottom: 2.2%; font-size: clamp(0.875rem, 0.9cqw, 1rem); color: rgba(255,255,255,0.86); z-index: 2; }
+.hero-caption { position: absolute; left: 50%; bottom: 2.2%; text-shadow: 0 0 4px var(--deep), 0 0 10px var(--deep), 0 0 18px var(--deep); font-size: clamp(0.875rem, 0.9cqw, 1rem); color: rgba(255,255,255,0.86); z-index: 2; }
 
 /* Callouts reveal in order, the low bid last and inside two seconds. */
 @media (prefers-reduced-motion: no-preference) {
@@ -338,10 +338,10 @@ body.show-notes [data-note]::after { content: "Pending: " attr(data-note); displ
   /* Secondary figures sit in a row above the wave; only the low bid stays on it. */
   .hero-facts { display: flex; flex-wrap: wrap; gap: 4px 22px; padding: 18px var(--gutter) 0; color: var(--sky); font-size: 1rem; }
   .callout-prior .callout-text, .callout-field .callout-text, .callout-prior::before, .callout-field::before { display: none; }
-  .hero-art { aspect-ratio: 4 / 3.5; }
+  .hero-art { aspect-ratio: 4 / 3.7; }
   .callout-prior .callout-dot, .callout-field .callout-dot { display: none; }
-  .callout-low { --lx: 0.6cqw; --ly: 13cqw; }
-  .callout-low .callout-text { left: 0; transform: translateX(-50%); bottom: calc(var(--ly) + 1cqw); text-align: center; }
+  .callout-low { --lx: 0.6cqw; --ly: 37cqw; }
+  .callout-low .callout-text { left: 0; transform: translateX(-56%); bottom: calc(var(--ly) + 1.5cqw); text-align: left; }
   .callout-low strong { font-size: clamp(1.75rem, 8.4cqw, 2.25rem); }
   .callout-sub { font-size: 1.0625rem; }
   .hero-caption { right: var(--gutter); bottom: 22px; }
