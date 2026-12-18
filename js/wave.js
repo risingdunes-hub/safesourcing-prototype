@@ -24,7 +24,7 @@
   function surface(x, z, phase) {
     var crest = 0.74 * Math.exp(-Math.pow((x + 0.56) / 0.30, 2)) * (0.25 + 0.75 * smoothstep(-0.3, 0.75, z));
     var shoulder = 0.26 * Math.exp(-Math.pow((x + 1.05) / 0.34, 2)) * (0.3 + 0.7 * z);
-    var wall = 1.55 * Math.pow(smoothstep(0.16, 1.30, x), 1.6) * (0.55 + 0.75 * z);
+    var wall = 3.0 * Math.pow(smoothstep(0.16, 1.30, x), 1.6) * (0.55 + 0.75 * z);
     var dip = -0.07 * Math.exp(-Math.pow(x / 0.20, 2));
     var calm = 1 - 0.94 * Math.exp(-Math.pow((z - pathZ(x)) / 0.17, 2));
     var ripple = (0.040 * Math.sin(5.0 * x + 6.0 * z + phase)
@@ -79,7 +79,7 @@
     'float surf(float x, float z){',
     '  float crest = 0.74*exp(-pow((x+0.56)/0.30,2.))*(0.25+0.75*sstep(-0.3,0.75,z));',
     '  float shoulder = 0.26*exp(-pow((x+1.05)/0.34,2.))*(0.3+0.7*z);',
-    '  float wall = 1.55*pow(sstep(0.16,1.30,x),1.6)*(0.55+0.75*z);',
+    '  float wall = 3.0*pow(sstep(0.16,1.30,x),1.6)*(0.55+0.75*z);',
     '  float dip = -0.07*exp(-pow(x/0.20,2.));',
     '  float calm = 1.-0.94*exp(-pow((z-pathZ(x))/0.17,2.));',
     '  float ripple = (0.040*sin(5.0*x+6.0*z+u_phase)+0.026*sin(9.0*x-5.0*z+2.0*u_phase+1.3)+0.018*sin(3.0*x+11.0*z-u_phase+0.6))*calm;',
@@ -107,7 +107,8 @@
     '    vec3 c = mix(blue, cyan, 0.25 + 0.75*lift);',
     '    float trough = exp(-pow(x/0.30,2.)) * (0.35 + 0.65*near);',
     '    c = mix(c, green, clamp(trough*0.9, 0., 1.));',
-    '    float edge = sstep(0.13,0.36,d.x + 0.10*(1.-d.y)) * (1.-sstep(1.12,1.30,x)) * (1.-sstep(0.62,0.98,z)*(0.35+0.65*sstep(0.1,0.7,x)));',
+    '    float valley = sstep(0.07,0.20,z-pathZ(x)) * sstep(-0.52,-0.30,x) * (1.-sstep(0.50,0.95,x));',
+    '    float edge = sstep(0.34,0.47,d.x) * (1.-sstep(1.22,1.30,x)) * (1.-0.94*valley) * (1.-sstep(0.80,1.0,z)*(1.-sstep(0.2,0.7,x)));',
     '    if (kind < 0.5) {',             // mesh point
     '      size = 0.0010 + 0.0080*near;',
     '      col = vec4(c, (0.34 + 0.50*near + 0.22*lift) * edge);',
