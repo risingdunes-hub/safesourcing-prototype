@@ -1,0 +1,44 @@
+{
+  "_readme": "One record per sourcing event. Required: id, category, closingDate (YYYY-MM-DD), currency, priorSpend, lowBid, basis, insight, approvalStatus (approved or draft), featured (true shows it on the homepage), sample (true marks demonstration data). Never include client or supplier names. See README.md for how to add a record.",
+  "events": [
+    {
+      "id": "sample-001",
+      "category": "Packaging",
+      "closingDate": "2026-11-12",
+      "currency": "USD",
+      "priorSpend": 100000,
+      "lowBid": 80000,
+      "basis": "50,000 identical cartons delivered to one location.",
+      "insight": "Freight charges changed which supplier had the lowest delivered price.",
+      "approvalStatus": "approved",
+      "featured": true,
+      "sample": true
+    },
+    {
+      "id": "sample-002",
+      "category": "Pest control",
+      "closingDate": "2026-10-21",
+      "currency": "USD",
+      "priorSpend": 186000,
+      "lowBid": 141360,
+      "basis": "Twelve months of scheduled service across 40 sites, same visit frequency.",
+      "insight": "Regional suppliers bid more aggressively than the national incumbent on the densest routes.",
+      "approvalStatus": "approved",
+      "featured": true,
+      "sample": true
+    },
+    {
+      "id": "sample-003",
+      "category": "Office equipment",
+      "closingDate": "2026-09-30",
+      "currency": "USD",
+      "priorSpend": 252500,
+      "lowBid": 204525,
+      "basis": "36-month lease of 85 multifunction devices with the same service levels.",
+      "insight": "Separating the service contract from the lease widened the field from three bidders to seven.",
+      "approvalStatus": "approved",
+      "featured": true,
+      "sample": true
+    }
+  ]
+}
