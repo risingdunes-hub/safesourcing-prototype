@@ -38,6 +38,7 @@ All links in the site are relative, so it works at that sub-path without changes
 | `js/results.js` | Archive search, date filter and paging |
 | `data/events.json` | Sourcing event records |
 | `assets/hero/` | The five treated photographs |
+| `assets/echo/` | Section photographs and the wave mask used as decoration below the hero (desktop widths only) |
 | `assets/poster.webp` | Static image of the wave, shown before and instead of the animation |
 
 ## Add a result
