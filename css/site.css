@@ -68,9 +68,9 @@ body.show-notes [data-note]::after { content: "Pending: " attr(data-note); displ
 .hero { position: relative; background: var(--deep); color: var(--white); overflow: hidden; container-type: inline-size; }
 .hero-art { position: relative; width: 100%; aspect-ratio: 1672 / 853; max-height: 920px; overflow: hidden; }
 .hero-photos, .hero-photo, .hero-poster, .hero-canvas, .hero-event { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hero-photos { left: 0; top: auto; bottom: 0; width: 52%; height: 66%; mix-blend-mode: screen;
-  -webkit-mask-image: linear-gradient(to right, #000 24%, transparent 96%), linear-gradient(to top, #000 22%, transparent 100%);
-  mask-image: linear-gradient(to right, #000 24%, transparent 96%), linear-gradient(to top, #000 22%, transparent 100%);
+.hero-photos { left: 0; top: auto; bottom: 0; width: 38%; height: 62%; mix-blend-mode: screen;
+  -webkit-mask-image: linear-gradient(to right, #000 40%, transparent 97%), linear-gradient(to top, #000 22%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 40%, transparent 97%), linear-gradient(to top, #000 22%, transparent 100%);
   -webkit-mask-composite: source-in; mask-composite: intersect; }
 .hero-photo { background-size: cover; background-position: left bottom; opacity: 0; transition: opacity 1s linear; }
 .hero-photo.is-on { opacity: 1; }
@@ -79,28 +79,33 @@ body.show-notes [data-note]::after { content: "Pending: " attr(data-note); displ
 .hero.is-live .hero-canvas { opacity: 1; }
 .hero.is-live .hero-poster { visibility: hidden; }
 
-.hero-copy { position: absolute; z-index: 3; left: var(--gutter); top: 9cqw; width: min(45%, 760px); top: clamp(40px, 5.2cqw, 96px); }
-.hero-label { color: var(--sky); font-size: clamp(1rem, 1.08cqw, 1.1875rem); margin-bottom: 0.9em; }
-.hero h1 { font-size: clamp(2.5rem, 3.6cqw, 4rem); line-height: 1.04; font-weight: 700; letter-spacing: -0.025em; text-wrap: balance; }
-.hero-lede { margin-top: 1.1em; font-size: clamp(1.125rem, 1.32cqw, 1.5rem); line-height: 1.42; max-width: 31em; text-shadow: 0 0 18px rgba(0,20,22,0.9); }
+.hero-copy { position: absolute; z-index: 3; left: var(--gutter); width: min(35% - var(--gutter), 620px); top: clamp(36px, 4.4cqw, 84px); }
+.hero-label { color: var(--sky); font-size: clamp(0.9375rem, 0.96cqw, 1.0625rem); margin-bottom: 0.8em; }
+.hero h1 { font-size: clamp(1.875rem, 2.55cqw, 2.875rem); line-height: 1.08; font-weight: 700; letter-spacing: -0.025em; text-wrap: balance; }
+.hero-lede { margin-top: 1em; font-size: clamp(1rem, 1.08cqw, 1.1875rem); line-height: 1.48; max-width: 31em; text-shadow: 0 0 18px rgba(0,20,22,0.9); }
 .hero-facts { display: none; }
 
 /* Callouts sit on fixed points of the wave. --x and --y are percentages of the
    art box; hero.js keeps them exact, these defaults match the desktop ratio. */
 .callout { position: absolute; left: var(--x); top: var(--y); z-index: 2; margin: 0; white-space: nowrap; }
-.callout-dot { position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: var(--white); box-shadow: 0 0 10px rgba(255,255,255,0.8); }
-.callout-text { position: absolute; left: var(--lx); bottom: var(--ly); text-shadow: 0 0 3px var(--deep), 0 0 9px var(--deep), 0 0 16px var(--deep); color: var(--sky); font-size: clamp(1rem, 1.05cqw, 1.1875rem); line-height: 1.2; padding-left: 0.55em; }
-.callout::before { content: ""; position: absolute; left: 0; bottom: 0; width: var(--lx); height: var(--ly); background: linear-gradient(to top left, transparent calc(50% - 0.8px), currentColor calc(50% - 0.8px), currentColor calc(50% + 0.8px), transparent calc(50% + 0.8px)); color: var(--sky); opacity: 0.8; }
+.callout-dot { position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: var(--white); box-shadow: 0 0 0 4px rgba(148,218,255,0.22), 0 0 12px rgba(255,255,255,0.8); }
+.callout-low .callout-dot { left: -10px; top: -10px; width: 20px; height: 20px; box-shadow: 0 0 0 6px rgba(114,255,0,0.28), 0 0 22px rgba(114,255,0,0.9); }
+.callout-text { position: absolute; left: var(--lx); bottom: var(--ly); text-shadow: 0 0 3px var(--deep), 0 0 9px var(--deep), 0 0 16px var(--deep); color: #C9ECFF; font-size: clamp(1.125rem, 1.38cqw, 1.5rem); font-weight: 500; line-height: 1.2; padding-left: 0.5em; }
+/* A soft dark plate behind each label keeps it clear of the wave. */
+.callout-text { isolation: isolate; }
+.callout-text::after { content: ""; position: absolute; z-index: -1; inset: -0.9em -1.6em; background: radial-gradient(ellipse closest-side, rgba(0,20,22,0.96) 0%, rgba(0,20,22,0.9) 58%, rgba(0,20,22,0) 100%); pointer-events: none; }
+.callout-low .callout-text::after { inset: -1.3em -2.4em; }
+.callout::before { content: ""; position: absolute; left: 0; bottom: 0; width: var(--lx); height: var(--ly); background: linear-gradient(to top left, transparent calc(50% - 1px), currentColor calc(50% - 1px), currentColor calc(50% + 1px), transparent calc(50% + 1px)); color: var(--sky); opacity: 0.9; }
 .callout-text::before { content: ""; position: absolute; left: 0; bottom: -3px; width: 0.4em; border-bottom: 1.6px solid var(--sky); opacity: 0.8; }
-.callout-prior { --x: 50.74%; --y: 39.98%; --lx: 3.6cqw; --ly: 4.4cqw; }
-.callout-field { --x: 59.47%; --y: 60.06%; --lx: 3.4cqw; --ly: 4.8cqw; }
-.callout-low { --x: 69.93%; --y: 76.28%; --lx: 2.4cqw; --ly: 5.4cqw; }
+.callout-prior { --x: 50.74%; --y: 39.74%; --lx: 3.2cqw; --ly: 5.6cqw; }
+.callout-field { --x: 59.47%; --y: 59.30%; --lx: 3.6cqw; --ly: 6.2cqw; }
+.callout-low { --x: 69.93%; --y: 76.22%; --lx: 2.6cqw; --ly: 6.4cqw; }
 .callout-low::before, .callout-low .callout-text::before { color: var(--green); border-color: var(--green); opacity: 1; }
 .callout-low .callout-text { color: var(--green); padding-left: 0; left: calc(var(--lx) - 2.4cqw); bottom: calc(var(--ly) + 0.5cqw); }
 .callout-low .callout-text::before { display: none; }
-.callout-low strong { display: block; font-size: clamp(1.625rem, 1.9cqw, 2rem); font-weight: 700; letter-spacing: -0.01em; }
-.callout-sub { display: block; font-size: clamp(1rem, 1.05cqw, 1.1875rem); color: var(--green); margin-top: 2px; }
-.hero-caption { position: absolute; left: 44%; bottom: 2.2%; font-size: clamp(0.875rem, 0.9cqw, 1rem); color: rgba(255,255,255,0.86); z-index: 2; }
+.callout-low strong { display: block; font-size: clamp(2rem, 3.1cqw, 3.5rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; }
+.callout-sub { display: block; font-size: clamp(1.125rem, 1.38cqw, 1.5rem); font-weight: 500; color: var(--green); margin-top: 4px; }
+.hero-caption { position: absolute; left: 50%; bottom: 2.2%; font-size: clamp(0.875rem, 0.9cqw, 1rem); color: rgba(255,255,255,0.86); z-index: 2; }
 
 /* Callouts reveal in order, the low bid last and inside two seconds. */
 @media (prefers-reduced-motion: no-preference) {
@@ -293,18 +298,18 @@ body.show-notes [data-note]::after { content: "Pending: " attr(data-note); displ
   .no-js .menu-button { display: none; }
 
   /* The wave moves below the copy. */
-  .hero-copy { position: static; width: auto; max-width: 44rem; padding: 48px var(--gutter) 8px; }
-  .hero h1 { font-size: clamp(2rem, 6.2cqw, 3.25rem); }
-  .hero-lede { font-size: clamp(1.0625rem, 2.4cqw, 1.3125rem); }
+  .hero-copy { position: relative; width: auto; max-width: 40rem; padding: 48px var(--gutter) 8px; left: auto; top: auto; }
+  .hero h1 { font-size: clamp(1.875rem, 4.6cqw, 2.75rem); }
+  .hero-lede { font-size: clamp(1rem, 2cqw, 1.1875rem); }
   .hero-art { aspect-ratio: 16 / 9.4; max-height: none; }
-  .hero-photos { width: 52%; height: 70%; }
-  .callout-text { font-size: clamp(1rem, 2cqw, 1.125rem); }
-  .callout-prior { --lx: 4cqw; --ly: 6cqw; }
-  .callout-field { --lx: 4cqw; --ly: 7.5cqw; }
-  .callout-low { --lx: 2.4cqw; --ly: 5.6cqw; }
-  .callout-low .callout-text { left: calc(var(--lx) - 3cqw); bottom: calc(var(--ly) + 0.8cqw); }
-  .callout-low strong { font-size: clamp(1.625rem, 3.4cqw, 2rem); }
-  .callout-sub { font-size: clamp(1rem, 2cqw, 1.125rem); }
+  .hero-photos { width: 30%; height: 70%; }
+  .callout-text { font-size: clamp(1rem, 2.1cqw, 1.25rem); }
+  .callout-prior { --lx: 4cqw; --ly: 7cqw; }
+  .callout-field { --lx: 4cqw; --ly: 9cqw; }
+  .callout-low { --lx: 2.4cqw; --ly: 6.4cqw; }
+  .callout-low .callout-text { left: calc(var(--lx) - 11cqw); bottom: calc(var(--ly) + 0.8cqw); }
+  .callout-low strong { font-size: clamp(1.75rem, 4.6cqw, 2.75rem); }
+  .callout-sub { font-size: clamp(1rem, 2.1cqw, 1.25rem); }
   .hero-caption { left: auto; right: var(--gutter); font-size: 0.875rem; }
   .hero-pause { bottom: 16px; }
 
@@ -328,18 +333,19 @@ body.show-notes [data-note]::after { content: "Pending: " attr(data-note); displ
   .site-header { gap: 8px; }
 
   .hero-copy { padding-top: 36px; }
-  .hero h1 { font-size: clamp(2rem, 9.4cqw, 2.5rem); }
-  .hero-lede { font-size: clamp(1.0625rem, 4.6cqw, 1.1875rem); }
+  .hero h1 { font-size: clamp(1.75rem, 8cqw, 2.125rem); }
+  .hero-lede { font-size: clamp(1rem, 4.4cqw, 1.125rem); }
   /* Secondary figures sit in a row above the wave; only the low bid stays on it. */
   .hero-facts { display: flex; flex-wrap: wrap; gap: 4px 22px; padding: 18px var(--gutter) 0; color: var(--sky); font-size: 1rem; }
   .callout-prior .callout-text, .callout-field .callout-text, .callout-prior::before, .callout-field::before { display: none; }
-  .hero-art { aspect-ratio: 4 / 3.5; }
-  .hero-photos { width: 62%; height: 62%; }
+  .hero-art { aspect-ratio: 4 / 3.5; overflow: visible; }
+  .hero-photos { width: 78%; height: 62cqw; bottom: 96%; }
+  .hero-copy, .hero-facts { position: relative; z-index: 3; }
   .callout-prior .callout-dot, .callout-field .callout-dot { display: none; }
   .callout-low { --lx: 0.6cqw; --ly: 13cqw; }
   .callout-low .callout-text { left: 0; transform: translateX(-50%); bottom: calc(var(--ly) + 1cqw); text-align: center; }
-  .callout-low strong { font-size: 1.625rem; }
-  .callout-sub { font-size: 1rem; }
+  .callout-low strong { font-size: clamp(1.75rem, 8.4cqw, 2.25rem); }
+  .callout-sub { font-size: 1.0625rem; }
   .hero-caption { right: var(--gutter); bottom: 22px; }
   .hero-pause { left: var(--gutter); bottom: 12px; }
   .pause-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
