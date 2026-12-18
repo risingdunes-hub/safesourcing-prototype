@@ -384,3 +384,44 @@ body.show-notes [data-note]::after { content: "Pending: " attr(data-note); displ
 .poster-mode .skip, .poster-mode .draft-bar, .poster-mode .site-header, .poster-mode .hero-copy, .poster-mode .hero-facts,
 .poster-mode .hero-photos, .poster-mode .hero-event, .poster-mode .hero-pause, .poster-mode .hero-poster,
 .poster-mode main > :not(.hero), .poster-mode .site-footer, .poster-mode .debug-panel { display: none !important; }
+
+/* ---------- Section echoes (desktop only) ----------
+   The industry photographs and a grayscale copy of the hero wave return as
+   quiet decoration below the hero. All of it is CSS, so nothing is announced
+   to assistive technology, and none of it loads below 1200 px. */
+@media (min-width: 1200px) {
+  .band { position: relative; overflow: clip; }
+  .band > .wrap { position: relative; z-index: 1; }
+  .band::before, .band::after { pointer-events: none; }
+
+  /* Photographs, alternating left and right */
+  .process-intro { position: static; }
+  .process::before { content: ""; position: absolute; left: 0; bottom: 0; width: min(36vw, 600px); height: min(27vw, 440px);
+    background: url("../assets/echo/construction.webp") left bottom / cover no-repeat; opacity: 0.92;
+    -webkit-mask-image: linear-gradient(to right, #000 38%, transparent 100%), linear-gradient(to top, #000 45%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 38%, transparent 100%), linear-gradient(to top, #000 45%, transparent 100%);
+    -webkit-mask-composite: source-in; mask-composite: intersect; }
+
+  .proof::before { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: min(38vw, 660px);
+    background: url("../assets/echo/waste.webp") right center / cover no-repeat; mix-blend-mode: multiply; opacity: 0.9;
+    -webkit-mask-image: linear-gradient(to left, #000 32%, transparent 100%); mask-image: linear-gradient(to left, #000 32%, transparent 100%); }
+  .quote blockquote p { max-width: min(24em, 58vw); }
+
+  .pilot::before { content: ""; position: absolute; left: 0; bottom: 0; width: min(40vw, 680px); height: min(31vw, 500px);
+    background: url("../assets/echo/warehouse.webp") left bottom / cover no-repeat; opacity: 0.55;
+    -webkit-mask-image: linear-gradient(to right, #000 35%, transparent 100%), linear-gradient(to top, #000 40%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 35%, transparent 100%), linear-gradient(to top, #000 40%, transparent 100%);
+    -webkit-mask-composite: source-in; mask-composite: intersect; }
+
+  /* Wave echoes: one mask image, tinted per section */
+  .solutions::after, .technology::after, .impact::after { content: ""; position: absolute; aspect-ratio: 1440 / 854;
+    -webkit-mask: url("../assets/echo/wave.webp") right bottom / contain no-repeat; mask: url("../assets/echo/wave.webp") right bottom / contain no-repeat; }
+  .solutions { overflow: visible; }
+  .solutions::after { right: 0; top: -6%; width: min(62vw, 980px); background: var(--ink); opacity: 0.11;
+    -webkit-mask-image: url("../assets/echo/wave.webp"), linear-gradient(to bottom, #000 38%, transparent 66%);
+    mask-image: url("../assets/echo/wave.webp"), linear-gradient(to bottom, #000 38%, transparent 66%);
+    -webkit-mask-size: contain, 100% 100%; mask-size: contain, 100% 100%;
+    -webkit-mask-composite: source-in; mask-composite: intersect; }
+  .technology::after { right: 0; bottom: -18%; width: min(78vw, 1250px); background: var(--white); opacity: 0.13; }
+  .impact::after { right: -3vw; top: 14%; width: min(56vw, 880px); background: var(--ink); opacity: 0.13; }
+}
